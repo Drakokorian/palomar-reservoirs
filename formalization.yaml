@@ -1,0 +1,129 @@
+version: v0.4
+project:
+  name: A normal limit for permutation reservoirs
+  description: For a uniformly random permutation, the number of reservoirs, centered by its mean
+    and divided by its standard deviation, converges in distribution to a standard Gaussian.
+  authors:
+  - Daniel Cahill
+  license: MIT
+  responsible_maintainers:
+  - Daniel Cahill
+classification:
+  arxiv:
+  - math.PR
+  msc2020:
+  - 60F05
+sources:
+- title: A normal limit for permutation reservoirs
+  authors:
+  - Daniel Cahill
+  id: https://hexagonmath.org/2612.12304v1
+  location: https://hexagonmath.org/2612.12304v1
+  type: paper
+  relationship: formalizes
+  note: Daniel Cahill directed the work. AI contributions are recorded under automation.
+  license: unknown
+  author_endorsement: participated
+- title: Counting Reservoirs in Permutations
+  id: https://arxiv.org/abs/2612.43688v1
+  type: paper
+  relationship: background
+  note: Theorem 1 gives the recurrence. Remark 1 conjectures the normal limit after evidence through
+    28 moments.
+  authors:
+  - Aurora Hiveley
+  - Carsten Schneider
+  - Doron Zeilberger
+- title: Reservoirs in Permutations
+  id: https://doi.org/10.47443/dml.2026.111
+  type: paper
+  relationship: background
+  note: Earlier work on the mean.
+  authors:
+  - A. Blecher
+  - A. Knopfmacher
+- title: Two marked bijections for permutation reservoirs
+  id: https://worldresearchstate.com/research/papers/WRS-P007699/v/1/
+  type: paper
+  relationship: background
+  note: Bijections for aggregate identities.
+  authors:
+  - Z. He
+related_formalizations:
+- id: https://hexagonmath.org/src/2612.12304v1
+  relationship: adapts
+  note: The original Lean 4.37.1 files are combined into one module with explicit public imports
+    and scoped sections. The theorem statements retain the original definitions.
+status:
+  scope: Reservoirs are maximal runs of columns with a taller column on each side. The standard
+    deviation is positive from length three. The values used for smaller lengths do not affect the
+    limit. The compared claims include the exact uniform weighting and the variance normalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6.2 Astra
+    - OpenAI GPT-6.3 Astra
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1 with Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. Lean tactics
+      and kernel reduction, Lake builds, axiom inspection and Comparator.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Apple silicon for the port. Earlier hardware not tracked.
+    prompting_notes: Preserve the hypotheses and conclusions of the preprint and verify the port
+      against an isolated statement.
+  spend_usd: not tracked
+  notes: The preprint credits OpenAI GPT-6.2 Astra and GPT-6.3 Astra for research, proof development,
+    Lean formalization, verification and writing. OpenAI Codex (GPT-6) packaged the proof for Lean
+    4.37.1, prepared the standalone statement and ran local checks. Daniel Cahill directed the research.
+    No independent human peer review or priority determination is claimed.
+fidelity:
+  divergences: Reservoirs are maximal runs of columns with a taller column on each side. The standard
+    deviation is positive from length three. The values used for smaller lengths do not affect the
+    limit. The compared claims include the exact uniform weighting and the variance normalization.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated local checks of the named declarations, including Lean and Nanoda replay. No
+    separate human review is asserted.
+alignment:
+  namespace: Reservoir
+  statements:
+  - source: Weak convergence to the standard Gaussian
+    lean: Reservoir.conjecture
+    module: Solution
+    status: proved
+    note: Reservoirs are maximal runs of columns with a taller column on each side. The standard
+      deviation is positive from length three. The values used for smaller lengths do not affect
+      the limit. The compared claims include the exact uniform weighting and the variance normalization.
+  - source: Law with the second central moment in the denominator under the square root
+    lean: Reservoir.atLength
+    module: Solution
+    status: proved
+    note: Reservoirs are maximal runs of columns with a taller column on each side. The standard
+      deviation is positive from length three. The values used for smaller lengths do not affect
+      the limit. The compared claims include the exact uniform weighting and the variance normalization.
+  - source: Cardinality of the permutation sample space
+    lean: Reservoir.cardPerm
+    module: Solution
+    status: proved
+    note: Reservoirs are maximal runs of columns with a taller column on each side. The standard
+      deviation is positive from length three. The values used for smaller lengths do not affect
+      the limit. The compared claims include the exact uniform weighting and the variance normalization.
+  - source: Positive variance from length three
+    lean: Reservoir.varPositive
+    module: Solution
+    status: proved
+    note: Reservoirs are maximal runs of columns with a taller column on each side. The standard
+      deviation is positive from length three. The values used for smaller lengths do not affect
+      the limit. The compared claims include the exact uniform weighting and the variance normalization.
+acknowledgements: Lean contributors, Mathlib contributors, Comparator and Nanoda developers. Source
+  authors and AI assistance are listed above.
